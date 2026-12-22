@@ -1,0 +1,42 @@
+name: Release
+
+# Push a tag like v0.2.0 to build the signed Windows installer and attach it, with the
+# updater's latest.json, to a draft release. Publishing the draft is what sends the update
+# to installed copies of Hangar.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci
+        working-directory: ui
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --locked
+      - run: npm test
+        working-directory: ui
+      - name: Build and attach to a draft release
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Signs the update files; Hangar only installs updates signed with this key.
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tauriScript: npx --prefix ui tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: Hangar ${{ github.ref_name }}
+          releaseBody: Download and run the Hangar setup .exe. Installed copies update themselves once this release is published.
+          releaseDraft: true

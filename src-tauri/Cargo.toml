@@ -1,0 +1,24 @@
+[package]
+name = "hangar"
+description = "Run Claude Code agents with their own model, rules and skills, and undo what they change"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "hangar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.1", features = [] }
+
+[dependencies]
+hangar-core = { path = "../crates/hangar-core" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rfd = "0.18"
+ureq = "3"
+tauri = { version = "2.12.1", features = [] }
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"

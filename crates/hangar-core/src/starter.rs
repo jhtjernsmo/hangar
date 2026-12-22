@@ -1,0 +1,26 @@
+//! The starter skill library that ships with Hangar: (name, category, SKILL.md).
+
+pub const STARTER: &[(&str, &str, &str)] = &[
+    ("test-first", "Testing", include_str!("../starter-skills/test-first/SKILL.md")),
+    ("run-tests-before-done", "Testing", include_str!("../starter-skills/run-tests-before-done/SKILL.md")),
+    ("small-diffs", "Code quality", include_str!("../starter-skills/small-diffs/SKILL.md")),
+    ("plan-before-editing", "Code quality", include_str!("../starter-skills/plan-before-editing/SKILL.md")),
+    ("self-review", "Code quality", include_str!("../starter-skills/self-review/SKILL.md")),
+    ("refactor-safely", "Code quality", include_str!("../starter-skills/refactor-safely/SKILL.md")),
+    ("debug-systematically", "Debugging", include_str!("../starter-skills/debug-systematically/SKILL.md")),
+    ("read-errors-fully", "Debugging", include_str!("../starter-skills/read-errors-fully/SKILL.md")),
+    ("no-new-dependencies", "Safety", include_str!("../starter-skills/no-new-dependencies/SKILL.md")),
+    ("secrets-hygiene", "Safety", include_str!("../starter-skills/secrets-hygiene/SKILL.md")),
+    ("ask-before-deleting", "Safety", include_str!("../starter-skills/ask-before-deleting/SKILL.md")),
+    ("commit-messages", "Git", include_str!("../starter-skills/commit-messages/SKILL.md")),
+    ("branch-per-task", "Git", include_str!("../starter-skills/branch-per-task/SKILL.md")),
+    ("keep-docs-current", "Docs", include_str!("../starter-skills/keep-docs-current/SKILL.md")),
+    ("plain-language", "Docs", include_str!("../starter-skills/plain-language/SKILL.md")),
+    ("explain-changes", "Docs", include_str!("../starter-skills/explain-changes/SKILL.md")),
+    ("accessible-ui", "Frontend", include_str!("../starter-skills/accessible-ui/SKILL.md")),
+    ("responsive-layout", "Frontend", include_str!("../starter-skills/responsive-layout/SKILL.md")),
+    ("typescript-strict", "Languages", include_str!("../starter-skills/typescript-strict/SKILL.md")),
+    ("rust-idioms", "Languages", include_str!("../starter-skills/rust-idioms/SKILL.md")),
+    ("windows-friendly", "Languages", include_str!("../starter-skills/windows-friendly/SKILL.md")),
+    ("measure-before-optimizing", "Performance", include_str!("../starter-skills/measure-before-optimizing/SKILL.md")),
+];
